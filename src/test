@@ -1,4 +1,148 @@
 // this is a class built to test customer and other related classes
-public class Test{
+
     
+public class BankTest {
+
+    public static void main(String[] args) {
+
+        Bank bank = new Bank();
+
+        // Create customers
+        Customer c1 = new Customer(
+            101, "John", "john@email.com"
+        );
+
+        Customer c2 = new Customer(
+            102, "Peter", "peter@email.com"
+        );
+
+        // Create accounts
+        Account a1 = new Account(c1, 5001, 1000);
+        Account a2 = new Account(c2, 5002, 2000);
+
+        // Register customers
+        bank.addCustomer(c1);
+        bank.addCustomer(c2);
+
+        // Register accounts
+        bank.addAccount(a1);
+        bank.addAccount(a2);
+
+        System.out.println("BankTest is running!");
+
+        // Test account search
+        Account result = bank.findAccount(5001);
+
+        if (result != null) {
+            System.out.println("Account found!");
+            System.out.println("Account number: "
+                + result.getAccountNumber());
+        } else {
+            System.out.println("Account not found.");
+        }
+
+        // Test customer search
+        Customer customerResult = bank.findCustomer(102);
+
+        if (customerResult != null) {
+            System.out.println("Customer found!");
+            System.out.println("Customer ID: "
+                + customerResult.getCustomerId());
+        } else {
+            System.out.println("Customer not found.");
+        }
+
+        // Test account by customer
+        Account customerAccount = bank.findAccountByCustomer(102);
+
+        if (customerAccount != null) {
+            System.out.println("Peter's account found!");
+            System.out.println("Account number: "
+                + customerAccount.getAccountNumber());
+        } else {
+            System.out.println("No account found for customer.");
+        }
+
+        // Test deposit
+        System.out.println("\n--- DEPOSIT TEST ---");
+
+        boolean depositResult = bank.deposit(5001, 500);
+
+        if (depositResult) {
+            System.out.println("Deposit successful!");
+        } else {
+            System.out.println("Deposit failed!");
+        }
+
+        System.out.println("Balance after deposit: "
+            + a1.getAccountBalance());
+
+        // Test withdrawal
+        System.out.println("\n--- WITHDRAWAL TEST ---");
+
+        boolean withdrawResult = bank.withdraw(5001, 200);
+
+        if (withdrawResult) {
+            System.out.println("Withdrawal successful!");
+        } else {
+            System.out.println("Withdrawal failed!");
+        }
+
+        System.out.println("Balance after withdrawal: "
+            + a1.getAccountBalance());
+
+        // Test insufficient funds
+        System.out.println("\n--- INSUFFICIENT FUNDS TEST ---");
+
+        boolean failedWithdrawal = bank.withdraw(5001, 5000);
+
+        if (!failedWithdrawal) {
+            System.out.println("Correctly rejected excessive withdrawal.");
+        }
+
+        System.out.println("Final balance: "
+            + a1.getAccountBalance());
+
+        // Test transaction recording
+        System.out.println("\n--- TRANSACTION RECORDING TEST ---");
+
+        System.out.println("Total transactions: "
+            + bank.getTransactionCount());
+
+        // Find first transaction
+        Transaction transaction1 = bank.findTransaction(1);
+
+        if (transaction1 != null) {
+            System.out.println("Transaction ID: "
+                + transaction1.getTransactionId());
+
+            System.out.println("Type: "
+                + transaction1.getTransactionType());
+
+            System.out.println("Amount: "
+                + transaction1.getAmount());
+
+            System.out.println("Account: "
+                + transaction1.getAccountNumber());
+
+            System.out.println("Date: "
+                + transaction1.getDate());
+        }
+
+        // Find second transaction
+        Transaction transaction2 = bank.findTransaction(2);
+
+        if (transaction2 != null) {
+            System.out.println("Second transaction: "
+                + transaction2.getTransactionType());
+        }
+
+        // Final collection counts
+        System.out.println("\n--- FINAL COLLECTION COUNTS ---");
+
+        System.out.println("Customers: " + bank.getCustomerCount());
+        System.out.println("Accounts: " + bank.getAccountCount());
+        System.out.println("Transactions: " + bank.getTransactionCount());
+    }
 }
+
