@@ -1,4 +1,4 @@
-  // this is a class called transaction
+// this is a class called transaction
 public class Transaction{
    private int transactionId;
    private String transactionType;
@@ -38,4 +38,7 @@ public String getDate(){
 public int getAccountNumber(){
         return accountNumber;
                }
+
+
+
 }
